@@ -1,79 +1,75 @@
 # Linear Regression From Scratch
 
-A Python implementation of **Linear Regression built from scratch**, using gradient descent to learn model parameters. The project explores how learning rate and feature scaling affect training, then compares the custom implementation with Scikit-learn's Linear Regression model.
+Hi! This is a project where I built a Linear Regression model from scratch using Python. I wanted to understand what happens behind the scenes when a model learns from data, so I implemented the main steps myself and then compared my results with Scikit-learn.
 
-## Project Overview
+## What this project does
 
-The goal of this project is to understand the mechanics behind linear regression rather than relying only on a machine-learning library. The implementation trains a model by minimizing Mean Squared Error (MSE), tracks the cost during optimization, and evaluates its predictions against a Scikit-learn implementation.
+The notebook trains a linear regression model using gradient descent. It also explores how different learning rates affect training, why feature scaling matters, and how the model performs compared with Scikit-learn's implementation.
 
-## Key Features
-
-- Linear Regression implemented from scratch.
-- Gradient Descent optimization.
-- Experiments with different learning rates: `0.001`, `0.01`, and `0.05`.
-- Comparison of training with and without feature scaling.
-- Model evaluation using MSE, MAE, and R² score.
-- Comparison between the custom model and Scikit-learn.
-
-## Technologies Used
+## Tools and libraries
 
 - Python
 - NumPy
 - Matplotlib
 - Scikit-learn
-- Google Colab / Jupyter Notebook
+- Google Colab
 
-## Results and Visualizations
+## Experiments and results
 
-The following figures are from the project experiments. The image files are stored in the `results/` directory.
+I ran a few experiments and saved the graphs below.
 
-### 1. Cost Reduction Over Iterations
+### 1. Cost reduction during training
 
-The cost decreases as the number of gradient-descent iterations increases. This indicates that the model is learning parameters that reduce the training error.
+This graph shows the Mean Squared Error (MSE) going down as the model runs through more iterations. In other words, gradient descent is gradually finding model parameters that fit the training data better.
 
 ![Cost Reduction Over Iterations](results/cost_reduction_over_iterations.png)
 
-### 2. Learning Rate Comparison
+### 2. Comparing learning rates
 
-This graph compares three learning rates. A larger learning rate in this experiment reduces the cost more quickly, while the smaller learning rate converges more gradually. The learning rate must still be chosen carefully to avoid unstable updates.
+I tested three learning rates: `0.001`, `0.01`, and `0.05`. In this run, the larger learning rates brought the cost down faster. Choosing a learning rate is important: if it is too small, training can be slow; if it is too large, training can become unstable.
 
 ![Learning Rate Comparison](results/learning_rate_comparison.png)
 
-### 3. MSE and MAE Comparison
+### 3. Feature scaling
 
-This chart compares the custom implementation with Scikit-learn using Mean Squared Error (MSE) and Mean Absolute Error (MAE). The results are very close, indicating that the from-scratch implementation produces performance similar to the library implementation on this experiment.
-
-![MSE and MAE Comparison](results/mse_mae_comparison.png)
-
-### 4. R² Score Comparison
-
-The R² scores of the two models are also very close. The score shown in the notebook is approximately **0.576** for both models.
-
-![R² Score Comparison](results/r2_score_comparison.png)
-
-### 5. Feature Scaling vs. No Feature Scaling
-
-Feature scaling substantially improves the optimization behaviour in this experiment. The scaled features allow gradient descent to reduce the error much more effectively than the unscaled features.
+I also compared training with and without feature scaling. The graph shows that scaling made a big difference in this experiment: the error dropped much more effectively when the features were scaled.
 
 ![Feature Scaling Comparison](results/feature_scaling_comparison.png)
 
-## Model Evaluation
+### 4. Comparing MSE and MAE
 
-The notebook reports the following evaluation results (rounded from the displayed output):
+Next, I compared the model I wrote with Scikit-learn using two common regression metrics:
 
-| Metric | From-Scratch Model | Scikit-learn Model |
+- **MSE (Mean Squared Error):** gives more weight to larger prediction errors.
+- **MAE (Mean Absolute Error):** measures the average absolute prediction error.
+
+The values are very close for the two models.
+
+![MSE and MAE Comparison](results/mse_mae_comparison.png)
+
+### 5. Comparing R² scores
+
+The R² scores are also very similar. Both are around `0.576` in this experiment. R² describes how much of the variation in the target values is explained by the model.
+
+![R2 Score Comparison](results/r2_score_comparison.png)
+
+## Model comparison
+
+The following values are rounded from the notebook output:
+
+| Metric | My model (from scratch) | Scikit-learn |
 |---|---:|---:|
 | MSE | 0.5558 | 0.5559 |
 | MAE | 0.5327 | 0.5332 |
-| R² Score | 0.5759 | 0.5758 |
+| R² score | 0.5759 | 0.5758 |
 
-Lower MSE and MAE values indicate smaller prediction errors. A higher R² score indicates that the model explains a larger proportion of the target variance.
+The results are close, which is a useful check that my implementation is behaving similarly to the Scikit-learn model on this dataset.
 
-## How to Run
+## How to run the notebook
 
-1. Clone or download this repository.
-2. Open the notebook `linear_regression_from_scratch.ipynb` in Google Colab or Jupyter Notebook.
-3. Install the required libraries if they are not already available:
+1. Download or clone this repository.
+2. Open the notebook in Google Colab or Jupyter Notebook.
+3. If needed, install the libraries:
 
    ```bash
    pip install numpy matplotlib scikit-learn
@@ -81,22 +77,25 @@ Lower MSE and MAE values indicate smaller prediction errors. A higher R² score 
 
 4. Run the notebook cells from top to bottom.
 
-> **Note:** Update the notebook filename above if your uploaded notebook uses a different name.
+> If your notebook has a different filename, open that file instead.
 
-## What I Learned
+## What I learned
 
-- How linear regression estimates model parameters.
-- How gradient descent updates parameters to minimize cost.
-- How the learning rate affects convergence.
-- Why feature scaling is important for gradient-descent-based models.
-- How to evaluate regression models using MSE, MAE, and R².
-- How a custom implementation can be checked against Scikit-learn.
+Working on this project helped me understand:
 
-## Conclusion
+- How linear regression makes predictions.
+- How gradient descent updates the model parameters.
+- How the learning rate changes the training process.
+- Why feature scaling can make optimization work better.
+- How to evaluate a regression model with MSE, MAE, and R².
+- How to compare a model I built myself with a trusted library implementation.
 
-This project demonstrates the complete workflow of implementing and evaluating Linear Regression from scratch. The experiments show the effect of learning rate and feature scaling on gradient descent. The custom model's evaluation metrics are close to those of Scikit-learn, providing a useful validation of the implementation.
+## Final thoughts
+
+Building linear regression from scratch was a good way to learn the ideas behind the algorithm instead of treating it as a black box. The experiments also showed me how much the learning rate and feature scaling can affect training. Comparing the results with Scikit-learn gave me a helpful way to check my work.
+
+Thanks for checking out my project!
 
 ---
 
-**Project:** Linear Regression From Scratch  
-**Author:** Add your name here
+**Author:** nischith shetty
