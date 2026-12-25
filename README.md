@@ -98,4 +98,4 @@ Thanks for checking out my project!
 
 ---
 
-**Author:** Add your name here
+**Author:** NISCHITH SHETTY
