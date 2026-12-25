@@ -22,19 +22,19 @@ I ran a few experiments and saved the graphs below.
 
 This graph shows the Mean Squared Error (MSE) going down as the model runs through more iterations. In other words, gradient descent is gradually finding model parameters that fit the training data better.
 
-![Cost Reduction Over Iterations](results/cost_reduction_over_iterations.png)
+![Cost Reduction Over Iterations](results/cost_reduction_over_iterations.jpg)
 
 ### 2. Comparing learning rates
 
 I tested three learning rates: `0.001`, `0.01`, and `0.05`. In this run, the larger learning rates brought the cost down faster. Choosing a learning rate is important: if it is too small, training can be slow; if it is too large, training can become unstable.
 
-![Learning Rate Comparison](results/learning_rate_comparison.png)
+![Learning Rate Comparison](results/learning_rate_comparison.jpg)
 
 ### 3. Feature scaling
 
 I also compared training with and without feature scaling. The graph shows that scaling made a big difference in this experiment: the error dropped much more effectively when the features were scaled.
 
-![Feature Scaling Comparison](results/feature_scaling_comparison.png)
+![Feature Scaling Comparison](results/feature_scaling_comparison.jpg)
 
 ### 4. Comparing MSE and MAE
 
@@ -45,13 +45,13 @@ Next, I compared the model I wrote with Scikit-learn using two common regression
 
 The values are very close for the two models.
 
-![MSE and MAE Comparison](results/mse_mae_comparison.png)
+![MSE and MAE Comparison](results/mse_mae_comparison.jpg)
 
 ### 5. Comparing R² scores
 
 The R² scores are also very similar. Both are around `0.576` in this experiment. R² describes how much of the variation in the target values is explained by the model.
 
-![R2 Score Comparison](results/r2_score_comparison.png)
+![R2 Score Comparison](results/r2_score_comparison.jpg)
 
 ## Model comparison
 
@@ -98,4 +98,4 @@ Thanks for checking out my project!
 
 ---
 
-**Author:** nischith shetty
+**Author:** Add your name here
